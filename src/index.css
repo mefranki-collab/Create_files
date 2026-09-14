@@ -1,0 +1,75 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-display: 'Space Grotesk', ui-sans-serif, system-ui, sans-serif;
+  --font-body: 'Nunito', ui-sans-serif, system-ui, sans-serif;
+  --color-party-pink: #ff4d6d;
+  --color-party-coral: #ff7a59;
+  --color-party-yellow: #ffd166;
+  --color-party-mint: #06d6a0;
+  --color-party-sky: #4cc9f0;
+  --color-party-violet: #7b2cbf;
+  --color-party-ink: #1f2937;
+  --color-party-cream: #fff7ed;
+  --color-party-surface: #ffffff;
+  --color-party-muted: #6b7280;
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    font-family: var(--font-body);
+    color: var(--color-party-ink);
+    background:
+      radial-gradient(1200px 600px at 10% -10%, #ffe3ec 0%, transparent 55%),
+      radial-gradient(900px 500px at 100% 0%, #d8f3ff 0%, transparent 50%),
+      radial-gradient(700px 400px at 50% 100%, #fff1c2 0%, transparent 45%),
+      var(--color-party-cream);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  button,
+  input {
+    font: inherit;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer utilities {
+  .tap-target {
+    min-height: 48px;
+    min-width: 48px;
+  }
+
+  .safe-px {
+    padding-left: max(1rem, env(safe-area-inset-left));
+    padding-right: max(1rem, env(safe-area-inset-right));
+  }
+
+  .safe-pb {
+    padding-bottom: max(1rem, env(safe-area-inset-bottom));
+  }
+
+  .safe-pt {
+    padding-top: max(0.75rem, env(safe-area-inset-top));
+  }
+}
